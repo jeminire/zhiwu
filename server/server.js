@@ -14,11 +14,6 @@ const port = process.env.PORT || 5002
 app.use(cors())
 app.use(express.json())
 
-app.use((err, req, res, next) => {
-  console.error('Server error:', err)
-  res.status(500).json({ error: err.message || 'Internal server error' })
-})
-
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, path.join(__dirname, 'uploads'))
@@ -317,8 +312,13 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../dist', 'index.html'))
 })
 
+app.use((err, req, res, next) => {
+  console.error('Server error:', err)
+  res.status(500).json({ error: err.message || 'Internal server error' })
+})
+
 initDb().then(() => {
-  app.listen(port, () => {
+  app.listen(port, '0.0.0.0', () => {
     console.log(`Server running on http://localhost:${port}`)
   })
 })
