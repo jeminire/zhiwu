@@ -1,0 +1,49 @@
+# ========== 依赖文件夹 ==========
+node_modules/
+server/node_modules/
+.pnpm-store/
+
+# ========== 构建产物（部署时自动生成）==========
+dist/
+build/
+*.tsbuildinfo
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# LowDB 本地数据库（包含所有个人数据）
+server/db.json
+
+# 用户上传的文件（头像、图片）
+server/uploads/
+uploads/
+
+# 敏感凭证文件
+*.pem
+*.key
+credentials.json
+
+# ========== 日志文件 ==========
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ========== 编辑器配置 ==========
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ========== 操作系统文件 ==========
+.DS_Store
+Thumbs.db
+
+# ========== 临时文件 ==========
+*.tmp
+.cache/
+tmp/
+temp/
+coverage/

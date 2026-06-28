@@ -1,0 +1,259 @@
+/* 反主流手绘质感背景 */
+.crayon-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-color: #FDFBF7;
+  overflow: hidden;
+}
+
+/* 水彩天空渐变 */
+.watercolor-sky {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  right: -10%;
+  height: 60%;
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(135, 206, 235, 0.4) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 15%, rgba(173, 216, 230, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 30%, rgba(186, 220, 233, 0.3) 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 40%, rgba(147, 197, 253, 0.25) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 35%, rgba(191, 219, 254, 0.2) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* 水彩草地渐变 */
+.watercolor-grass {
+  position: absolute;
+  bottom: -10%;
+  left: -15%;
+  right: -15%;
+  height: 50%;
+  background: 
+    radial-gradient(ellipse at 20% 90%, rgba(87, 150, 100, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 85%, rgba(100, 180, 120, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(120, 200, 140, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 35% 80%, rgba(144, 238, 144, 0.2) 0%, transparent 45%),
+    radial-gradient(ellipse at 65% 95%, rgba(152, 251, 152, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* 有机形状装饰 */
+.organic-shape {
+  position: absolute;
+  border-radius: 60% 40% 70% 30% / 40% 50% 60% 50%;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 200px;
+  top: 10%;
+  left: 5%;
+  background: linear-gradient(135deg, #87CEEB, #B0E0E6);
+  animation: floatShape 20s ease-in-out infinite;
+}
+
+.shape-2 {
+  width: 250px;
+  height: 180px;
+  top: 25%;
+  right: 8%;
+  background: linear-gradient(135deg, #98FB98, #90EE90);
+  animation: floatShape 25s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+  width: 280px;
+  height: 220px;
+  bottom: 15%;
+  left: 15%;
+  background: linear-gradient(135deg, #FFDAB9, #FFE4B5);
+  animation: floatShape 22s ease-in-out infinite;
+}
+
+.shape-4 {
+  width: 220px;
+  height: 160px;
+  bottom: 20%;
+  right: 12%;
+  background: linear-gradient(135deg, #E6E6FA, #DDA0DD);
+  animation: floatShape 18s ease-in-out infinite reverse;
+}
+
+.shape-5 {
+  width: 180px;
+  height: 140px;
+  top: 50%;
+  left: 40%;
+  background: linear-gradient(135deg, #ADD8E6, #87CEEB);
+  animation: floatShape 28s ease-in-out infinite;
+}
+
+@keyframes floatShape {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(20px, -15px) rotate(5deg);
+  }
+  50% {
+    transform: translate(10px, -25px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(-15px, -10px) rotate(2deg);
+  }
+}
+
+/* 手绘线条装饰 */
+.hand-drawn-line {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.line-1 {
+  top: 30%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 20px,
+    #5D4E4E 20px,
+    #5D4E4E 22px
+  );
+  transform: rotate(-2deg);
+}
+
+.line-2 {
+  top: 60%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 25px,
+    #5D4E4E 25px,
+    #5D4E4E 27px
+  );
+  transform: rotate(1.5deg);
+}
+
+.line-3 {
+  top: 80%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    #5D4E4E 18px,
+    #5D4E4E 20px
+  );
+  transform: rotate(-1deg);
+}
+
+/* 手绘圆圈装饰 */
+.hand-drawn-circle {
+  position: absolute;
+  border: 2px dashed rgba(93, 78, 78, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle-1 {
+  width: 120px;
+  height: 120px;
+  top: 15%;
+  left: 20%;
+  animation: pulseCircle 15s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 80px;
+  height: 80px;
+  top: 40%;
+  right: 25%;
+  animation: pulseCircle 12s ease-in-out infinite 3s;
+}
+
+.circle-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 25%;
+  left: 30%;
+  animation: pulseCircle 18s ease-in-out infinite 5s;
+}
+
+@keyframes pulseCircle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.2;
+  }
+}
+
+/* 柔和光晕 */
+.soft-glow {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* 底部柔光 */
+.bottom-glow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(180, 220, 190, 0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* 纸张纹理 */
+.paper-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* 水彩晕染纹理 */
+.watercolor-blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='blur'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='4' stitchTiles='stitch'/%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23blur)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* 内容层 */
+.content-layer {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+}
