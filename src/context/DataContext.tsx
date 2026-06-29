@@ -1,37 +1,37 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, ReactNode, Dispatch, SetStateAction } from 'react'
 import { api, Profile, DetailItem, LearningItem, LogData, Project } from '../api'
 
 interface DataContextType {
   profile: Profile | null
-  setProfile: (profile: Profile) => void
+  setProfile: Dispatch<SetStateAction<Profile | null>>
   refreshProfile: () => Promise<void>
   
   skills: DetailItem[]
-  setSkills: (skills: DetailItem[]) => void
+  setSkills: Dispatch<SetStateAction<DetailItem[]>>
   refreshSkills: () => Promise<void>
   
   selfEvaluations: DetailItem[]
-  setSelfEvaluations: (items: DetailItem[]) => void
+  setSelfEvaluations: Dispatch<SetStateAction<DetailItem[]>>
   refreshSelfEvaluations: () => Promise<void>
   
   workExperiences: DetailItem[]
-  setWorkExperiences: (items: DetailItem[]) => void
+  setWorkExperiences: Dispatch<SetStateAction<DetailItem[]>>
   refreshWorkExperiences: () => Promise<void>
   
   projectExperiences: DetailItem[]
-  setProjectExperiences: (items: DetailItem[]) => void
+  setProjectExperiences: Dispatch<SetStateAction<DetailItem[]>>
   refreshProjectExperiences: () => Promise<void>
   
   portfolio: Project[]
-  setPortfolio: (items: Project[]) => void
+  setPortfolio: Dispatch<SetStateAction<Project[]>>
   refreshPortfolio: () => Promise<void>
   
   learning: LearningItem[]
-  setLearning: (items: LearningItem[]) => void
+  setLearning: Dispatch<SetStateAction<LearningItem[]>>
   refreshLearning: () => Promise<void>
   
   logs: LogData[]
-  setLogs: (logs: LogData[]) => void
+  setLogs: Dispatch<SetStateAction<LogData[]>>
   refreshLogs: () => Promise<void>
   
   refreshAll: () => Promise<void>
@@ -49,6 +49,13 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const [learning, setLearning] = useState<LearningItem[]>([])
   const [logs, setLogs] = useState<LogData[]>([])
 
+  const parseListData = (data: any) => {
+    if (Array.isArray(data)) return data
+    if (data && Array.isArray(data.value)) return data.value
+    if (data && Array.isArray(data.data)) return data.data
+    return []
+  }
+
   const refreshProfile = async () => {
     try {
       const data = await api.profile.get()
@@ -61,7 +68,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshSkills = async () => {
     try {
       const data = await api.skills.get()
-      setSkills(data)
+      setSkills(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch skills:', err)
     }
@@ -70,7 +77,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshSelfEvaluations = async () => {
     try {
       const data = await api.selfEvaluations.get()
-      setSelfEvaluations(data)
+      setSelfEvaluations(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch self evaluations:', err)
     }
@@ -79,7 +86,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshWorkExperiences = async () => {
     try {
       const data = await api.workExperiences.get()
-      setWorkExperiences(data)
+      setWorkExperiences(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch work experiences:', err)
     }
@@ -88,7 +95,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshProjectExperiences = async () => {
     try {
       const data = await api.projectExperiences.get()
-      setProjectExperiences(data)
+      setProjectExperiences(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch project experiences:', err)
     }
@@ -97,7 +104,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshPortfolio = async () => {
     try {
       const data = await api.portfolio.get()
-      setPortfolio(data)
+      setPortfolio(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch portfolio:', err)
     }
@@ -106,7 +113,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshLearning = async () => {
     try {
       const data = await api.learning.get()
-      setLearning(data)
+      setLearning(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch learning:', err)
     }
@@ -115,7 +122,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const refreshLogs = async () => {
     try {
       const data = await api.logs.get()
-      setLogs(data)
+      setLogs(parseListData(data))
     } catch (err) {
       console.error('Failed to fetch logs:', err)
     }

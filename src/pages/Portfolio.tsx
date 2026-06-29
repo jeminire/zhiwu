@@ -67,7 +67,7 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
       const reader = new FileReader()
       reader.onload = (event) => {
         const result = event.target?.result as string
-        setImages([...images, result])
+        setImages(prev => [...prev, result])
       }
       reader.readAsDataURL(file)
     }
@@ -79,7 +79,7 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
       const reader = new FileReader()
       reader.onload = (event) => {
         const result = event.target?.result as string
-        setVideos([...videos, result])
+        setVideos(prev => [...prev, result])
       }
       reader.readAsDataURL(file)
     }
@@ -87,7 +87,7 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
 
   const addLink = () => {
     if (newLinkTitle && newLinkUrl) {
-      setLinks([...links, { title: newLinkTitle, url: newLinkUrl }])
+      setLinks(prev => [...prev, { title: newLinkTitle, url: newLinkUrl }])
       setNewLinkTitle('')
       setNewLinkUrl('')
     }
@@ -195,7 +195,7 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
                 <div key={index} className="relative w-24 h-24 rounded-xl overflow-hidden group">
                   <img src={img} alt={`图片${index + 1}`} className="w-full h-full object-cover" />
                   <button 
-                    onClick={() => setImages(images.filter((_, i) => i !== index))}
+                    onClick={() => setImages(prev => prev.filter((_, i) => i !== index))}
                     className="absolute top-1 right-1 w-6 h-6 bg-black/50 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     ×
@@ -224,7 +224,7 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
                 <div key={index} className="relative w-24 h-24 rounded-xl overflow-hidden group bg-[#F5F5F5]">
                   <video src={video} className="w-full h-full object-cover" controls />
                   <button 
-                    onClick={() => setVideos(videos.filter((_, i) => i !== index))}
+                    onClick={() => setVideos(prev => prev.filter((_, i) => i !== index))}
                     className="absolute top-1 right-1 w-6 h-6 bg-black/50 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     ×
@@ -258,10 +258,11 @@ const DetailModal = ({ project, onClose, onSave, onDelete, color }: {
                     rel="noopener noreferrer"
                     className="flex-1 px-3 py-2 bg-white/60 rounded-xl text-[#5D4E4E] brush-text text-sm hover:bg-white/80 transition-colors"
                   >
-                    {link.title}
+                    <div className="font-medium">{link.title}</div>
+                    <div className="text-xs text-[#5D4E4E]/60 truncate">{link.url}</div>
                   </a>
                   <button 
-                    onClick={() => setLinks(links.filter((_, i) => i !== index))}
+                    onClick={() => setLinks(prev => prev.filter((_, i) => i !== index))}
                     className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#5D4E4E] opacity-0 group-hover:opacity-100 hover:bg-[#FFC0CB]/20 hover:text-[#DB7093] transition-all"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -324,8 +325,7 @@ export default function Portfolio() {
   const projects = portfolio as Project[]
 
   const addProject = async () => {
-    const newProject: Project = {
-      id: Date.now().toString(),
+    const newProject: Omit<Project, 'id'> = {
       title: '新项目',
       description: '请填写项目描述',
       responsibility: '请填写职责',
@@ -338,19 +338,19 @@ export default function Portfolio() {
       category: isPersonal ? 'personal' : 'team'
     }
     const result = await api.portfolio.create(newProject)
-    setPortfolio([...portfolio, result])
+    setPortfolio(prev => [...prev, result])
     await refreshPortfolio()
   }
 
   const saveProject = async (project: Project) => {
     await api.portfolio.update(project.id, project)
-    setPortfolio(portfolio.map((p: any) => p.id === project.id ? project : p))
+    setPortfolio(prev => prev.map((p: any) => p.id === project.id ? project : p))
     await refreshPortfolio()
   }
 
   const deleteProject = async (id: string) => {
     await api.portfolio.delete(id)
-    setPortfolio(portfolio.filter((p: any) => p.id !== id))
+    setPortfolio(prev => prev.filter((p: any) => p.id !== id))
     setSelectedProject(null)
     await refreshPortfolio()
   }
