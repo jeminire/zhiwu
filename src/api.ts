@@ -99,12 +99,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<DetailItem>) => fetch(`/api/work-experiences/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/work-experiences/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -115,12 +115,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<DetailItem>) => fetch(`/api/project-experiences/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/project-experiences/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -131,12 +131,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<DetailItem>) => fetch(`/api/skills/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/skills/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -147,12 +147,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<DetailItem>) => fetch(`/api/self-evaluations/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/self-evaluations/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -163,12 +163,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: any) => fetch(`/api/portfolio/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/portfolio/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -179,12 +179,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<LearningItem>) => fetch(`/api/learning/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/learning/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
@@ -195,12 +195,12 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value[res.value.length - 1] : res),
     update: (id: string, data: Partial<LogData>) => fetch(`/api/logs/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
-    }).then(res => res.json()),
+    }).then(res => res.json()).then(res => res.value ? res.value.find((p: any) => p.id === id) : res),
     delete: (id: string) => fetch(`/api/logs/${id}`, {
       method: 'DELETE'
     }).then(res => res.json())
